@@ -1,0 +1,38 @@
+{
+  "experiment_name": "flowdraft_smoke_benchmark",
+  "output_dir": "outputs/flowdraft_smoke_benchmark",
+  "prompt_file": "data/smoke_prompts.jsonl",
+  "model": {
+    "name_or_path": "outputs/orthrus_qwen3_0_6b_smoke/final",
+    "dtype": "bfloat16",
+    "device_map": null,
+    "attn_implementation": null,
+    "trust_remote_code": true,
+    "mask_token": "<|draft_mask|>"
+  },
+  "generation": {
+    "max_new_tokens": 64,
+    "temperature": 0.0,
+    "top_k": 20,
+    "top_p": 0.8,
+    "seed": 20260708,
+    "warmup_runs": 0,
+    "benchmark_runs": 1,
+    "use_chat_template": false,
+    "system_prompt": null
+  },
+  "modes": [
+    {
+      "name": "ar_baseline",
+      "kind": "autoregressive",
+      "kwargs": {}
+    },
+    {
+      "name": "orthrus_masked_drafter",
+      "kind": "orthrus",
+      "kwargs": {
+        "block_size": 16
+      }
+    }
+  ]
+}

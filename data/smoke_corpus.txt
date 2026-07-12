@@ -1,0 +1,20 @@
+FlowDraft is a small research prototype for lossless parallel decoding.
+The autoregressive teacher predicts one token at a time.
+The Orthrus drafter proposes a block of future tokens.
+The verifier accepts the longest prefix that matches the teacher.
+When the proposal diverges, the verifier supplies the next exact token.
+This keeps the generated sequence identical to the frozen base model.
+
+Mathematical reasoning prompts often require long causal chains.
+Code generation prompts often require syntax and variable consistency.
+Instruction following prompts require stable formatting and factual care.
+Acceptance length is the main speed signal in a verify-based decoder.
+Tokens per forward pass measures how many tokens are committed per cycle.
+Wall-clock throughput also depends on GPU kernels, cache traffic, and batch size.
+
+The baseline experiment trains only the diffusion attention projections.
+The base Qwen model remains frozen throughout the drafter training run.
+Each training sample contains a context prefix and one future block.
+The block keeps its first token visible and masks the remaining positions.
+The diffusion head learns from the full soft distribution of the AR teacher.
+This smoke corpus is intentionally tiny and only validates the pipeline.
